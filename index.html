@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bird Photography Competition 2026 - Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c2a;
+            --accent: #d4a843;
+            --accent-hover: #c49a3a;
+            --bg: #f8f6f1;
+            --card-bg: #ffffff;
+            --text: #2c3e2d;
+            --text-light: #5a6b5c;
+            --border: #e0ddd5;
+            --success: #2d7a46;
+            --error: #c0392b;
+            --shadow: 0 4px 24px rgba(45, 80, 22, 0.08);
+            --shadow-hover: 0 8px 32px rgba(45, 80, 22, 0.14);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Hero */
+        .hero {
+            background:url();
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(26,58,10,0.88) 0%, rgba(45,80,22,0.82) 50%, rgba(61,107,30,0.88) 100%);
+            animation: float 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, -20px); }
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .hero-icon { font-size: 64px; margin-bottom: 16px; display: inline-block; animation: gentleBounce 3s ease-in-out infinite; }
+        @keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .hero .subtitle { font-size: 1.15rem; color: rgba(255,255,255,0.85); font-weight: 300; margin-bottom: 8px; }
+        .hero .description { font-size: 0.95rem; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto; }
+
+        /* Countdown */
+        .countdown-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px 30px;
+            margin-top: 24px;
+            display: inline-flex;
+            gap: 24px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .countdown-item { text-align: center; }
+        .countdown-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+        .countdown-label { font-size: 0.75rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+        /* Progress Bar */
+        .progress-container { background: var(--card-bg); padding: 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .progress-wrapper { max-width: 900px; margin: 0 auto; }
+        .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary-light), var(--accent)); border-radius: 3px; width: 0%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .progress-steps { display: flex; justify-content: space-between; gap: 8px; }
+        .progress-step { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 500; color: var(--text-light); cursor: pointer; transition: color 0.3s; padding: 4px 8px; border-radius: 6px; }
+        .progress-step:hover { color: var(--primary); background: rgba(45, 80, 22, 0.05); }
+        .progress-step.active { color: var(--primary); font-weight: 600; }
+        .progress-step.completed { color: var(--success); }
+        .step-number { width: 24px; height: 24px; border-radius: 50%; background: var(--border); color: var(--text-light); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; flex-shrink: 0; transition: all 0.3s; }
+        .progress-step.active .step-number { background: var(--primary); color: #fff; }
+        .progress-step.completed .step-number { background: var(--success); color: #fff; }
+
+        /* Form Container */
+        .form-container { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.06), rgba(212, 168, 67, 0.06));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .info-box-icon { font-size: 24px; flex-shrink: 0; }
+        .info-box-content { flex: 1; }
+        .info-box-title { font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+        .info-box-text { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+        /* Section Cards */
+        .section-card { background: var(--card-bg); border-radius: 16px; padding: 40px; margin-bottom: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: box-shadow 0.3s, transform 0.3s; scroll-margin-top: 120px; }
+        .section-card:hover { box-shadow: var(--shadow-hover); }
+        .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 2px solid var(--border); }
+        .section-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: var(--primary); }
+        .section-subtitle { font-size: 0.85rem; color: var(--text-light); margin-top: 2px; }
+
+        /* Form Grid */
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        label { font-size: 0.9rem; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 4px; }
+        .required::after { content: '*'; color: var(--error); margin-left: 2px; }
+
+        input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="file"], input[type="number"], input[type="url"], select, textarea {
+            padding: 14px 16px; border: 2px solid var(--border); border-radius: 10px; font-size: 0.95rem;
+            font-family: 'Inter', sans-serif; color: var(--text); background: #fff; transition: all 0.3s; width: 100%;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 4px rgba(45, 80, 22, 0.08); }
+        input::placeholder, textarea::placeholder { color: #aaa; }
+        textarea { resize: vertical; min-height: 120px; }
+
+        /* Error state */
+        .form-group.error input, .form-group.error select, .form-group.error textarea { border-color: var(--error); box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.08); }
+        .error-message { color: var(--error); font-size: 0.8rem; margin-top: 4px; display: none; }
+        .form-group.error .error-message { display: block; }
+
+        /* Radio & Checkbox */
+        .radio-group, .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; }
+        .radio-option, .checkbox-option { position: relative; }
+        .radio-option input, .checkbox-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+        .radio-option label, .checkbox-option label { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border: 2px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.3s; font-weight: 400; background: #fff; }
+        .radio-option label:hover, .checkbox-option label:hover { border-color: var(--primary-light); background: rgba(45, 80, 22, 0.03); }
+        .radio-option input:checked + label, .checkbox-option input:checked + label { border-color: var(--primary); background: rgba(45, 80, 22, 0.06); color: var(--primary); font-weight: 500; }
+        .radio-option label::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 50%; transition: all 0.3s; flex-shrink: 0; }
+        .radio-option input:checked + label::before { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 4px #fff; }
+        .checkbox-option label::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; transition: all 0.3s; flex-shrink: 0; }
+        .checkbox-option input:checked + label::before { border-color: var(--primary); background: var(--primary); }
+        .checkbox-option input:checked + label::after { content: '✓'; position: absolute; left: 26px; color: #fff; font-size: 12px; font-weight: 700; }
+
+        /* File Upload */
+        .file-upload { position: relative; }
+        .file-upload-area { border: 2px dashed var(--border); border-radius: 12px; padding: 40px 20px; text-align: center; cursor: pointer; transition: all 0.3s; background: rgba(45, 80, 22, 0.02); }
+        .file-upload-area:hover { border-color: var(--primary-light); background: rgba(45, 80, 22, 0.04); }
+        .file-upload-area.dragover { border-color: var(--primary); background: rgba(45, 80, 22, 0.06); }
+        .file-upload-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.6; }
+        .file-upload-text { font-size: 1rem; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+        .file-upload-hint { font-size: 0.8rem; color: var(--text-light); }
+        .file-upload input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .file-preview { display: none; margin-top: 16px; padding: 16px; background: rgba(45, 80, 22, 0.04); border-radius: 10px; align-items: center; gap: 12px; }
+        .file-preview.show { display: flex; }
+        .file-preview-icon { font-size: 32px; }
+        .file-preview-info { flex: 1; }
+        .file-preview-name { font-weight: 500; color: var(--text); }
+        .file-preview-size { font-size: 0.8rem; color: var(--text-light); }
+        .file-preview-remove { background: none; border: none; color: var(--error); cursor: pointer; font-size: 1.2rem; padding: 4px; border-radius: 4px; transition: background 0.2s; }
+        .file-preview-remove:hover { background: rgba(192, 57, 43, 0.1); }
+
+        /* Payment */
+        .payment-card { background: linear-gradient(135deg, rgba(45, 80, 22, 0.04), rgba(212, 168, 67, 0.04)); border: 2px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+        .payment-amount { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+        .bank-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .bank-detail { display: flex; flex-direction: column; gap: 4px; }
+        .bank-detail-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-light); font-weight: 600; }
+        .bank-detail-value { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+        .sinhala-note { font-size: 0.85rem; color: var(--text-light); font-style: italic; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+
+        /* Rules */
+        .rules-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .rules-list li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: rgba(45, 80, 22, 0.03); border-radius: 10px; border-left: 3px solid var(--primary-light); }
+        .rules-list li::before { content: '📜'; font-size: 1.2rem; flex-shrink: 0; }
+        .rules-list li:nth-child(2)::before { content: '🦅'; }
+        .rules-list li:nth-child(3)::before { content: '🎨'; }
+        .rules-list li:nth-child(4)::before { content: '⚖️'; }
+        .rules-list li:nth-child(5)::before { content: '📸'; }
+        .rules-list li:nth-child(6)::before { content: '📅'; }
+        .rules-list li:nth-child(7)::before { content: '🏆'; }
+
+        /* Declaration */
+        .declaration-box { background: linear-gradient(135deg, rgba(45, 80, 22, 0.05), rgba(212, 168, 67, 0.05)); border: 2px solid var(--primary-light); border-radius: 12px; padding: 24px; margin-top: 24px; }
+        .declaration-text { font-size: 0.95rem; color: var(--text); line-height: 1.8; }
+
+        /* Submit */
+        .submit-section { text-align: center; padding: 40px 0; }
+        .submit-btn { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border: none; padding: 18px 60px; font-size: 1.1rem; font-weight: 600; border-radius: 12px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 16px rgba(45, 80, 22, 0.3); font-family: 'Inter', sans-serif; letter-spacing: 0.5px; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45, 80, 22, 0.4); }
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* Sticky Submit Bar */
+        .sticky-submit { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); padding: 16px 20px; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); display: none; justify-content: center; gap: 16px; align-items: center; z-index: 90; border-top: 1px solid var(--border); }
+        .sticky-submit.show { display: flex; }
+        .sticky-submit-text { font-size: 0.9rem; color: var(--text-light); }
+        .sticky-submit-btn { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border: none; padding: 12px 32px; font-size: 0.95rem; font-weight: 600; border-radius: 10px; cursor: pointer; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+        .sticky-submit-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3); }
+
+        /* Auto-save indicator */
+        .autosave-indicator { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; padding: 10px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.15); display: none; align-items: center; gap: 8px; z-index: 200; animation: slideUp 0.3s ease-out; }
+        .autosave-indicator.show { display: flex; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; opacity: 0; transition: opacity 0.4s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-content { background: var(--card-bg); border-radius: 24px; padding: 60px 48px; text-align: center; max-width: 500px; width: 90%; box-shadow: 0 24px 64px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .modal-overlay.show .modal-content { transform: scale(1); }
+        .modal-icon { font-size: 80px; margin-bottom: 20px; display: inline-block; animation: celebrate 1s ease-out; }
+        @keyframes celebrate { 0% { transform: scale(0) rotate(-20deg); } 50% { transform: scale(1.2) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+        .modal-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+        .modal-text { font-size: 1rem; color: var(--text-light); line-height: 1.8; margin-bottom: 8px; }
+        .modal-close { margin-top: 28px; background: var(--primary); color: #fff; border: none; padding: 14px 40px; font-size: 1rem; font-weight: 500; border-radius: 10px; cursor: pointer; transition: all 0.3s; font-family: 'Inter', sans-serif; }
+        .modal-close:hover { background: var(--primary-light); }
+
+        /* Footer with Bird Photo Background */
+        footer { 
+            text-align: center; 
+            padding: 80px 20px 40px; 
+            color: #fff; 
+            font-size: 0.85rem; 
+            position: relative;
+            background: url('https://kimi-web-img.moonshot.cn/img/cdn.pixabay.com/1749b10bfe69fa09bfd5a38970687115ad266bd7.jpg') center/cover no-repeat;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(26,58,10,0.85) 0%, rgba(45,80,22,0.75) 50%, rgba(61,107,30,0.85) 100%);
+            z-index: 0;
+        }
+        footer > * { position: relative; z-index: 1; }
+        footer a { color: var(--accent); text-decoration: none; }
+        .social-links { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+        .social-link { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.2rem; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.2); }
+        .social-link:hover { background: var(--accent); transform: translateY(-2px); border-color: var(--accent); }
+
+        /* Conditional field */
+        .conditional-field { display: none; animation: slideDown 0.3s ease-out; }
+        .conditional-field.show { display: block; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .countdown-container { gap: 16px; padding: 16px 20px; }
+            .countdown-value { font-size: 1.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .section-card { padding: 24px; }
+            .progress-steps { display: none; }
+            .bank-details { grid-template-columns: 1fr; }
+            .radio-group, .checkbox-group { flex-direction: column; }
+            .radio-option label, .checkbox-option label { width: 100%; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">🦜</div>
+            <h1>Bird Photography Competition 2026</h1>
+            <p class="subtitle">Registration Form</p>
+            <p class="description">Welcome to the Bird Photography Competition 2026! Please complete this registration form with accurate information. After submitting your registration, our organizing team will contact you with further details.</p>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-wrapper">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="progress-step active" data-section="personal"><span class="step-number">1</span><span>Personal Info</span></div>
+                <div class="progress-step" data-section="photography"><span class="step-number">2</span><span>Photography</span></div>
+                <div class="progress-step" data-section="entry"><span class="step-number">3</span><span>Entry</span></div>
+                <div class="progress-step" data-section="payment"><span class="step-number">4</span><span>Payment</span></div>
+                <div class="progress-step" data-section="emergency"><span class="step-number">5</span><span>Emergency</span></div>
+                <div class="progress-step" data-section="rules"><span class="step-number">6</span><span>Rules</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <form class="form-container" id="registrationForm" enctype="multipart/form-data">
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <div class="info-box-icon">ℹ️</div>
+            <div class="info-box-content">
+                <div class="info-box-title">Important Notice</div>
+                <div class="info-box-text">Registration closes on <strong>December 31, 2026</strong>. Please ensure all information is accurate. Your data will be securely stored and used only for competition purposes.</div>
+            </div>
+        </div>
+
+        <!-- Section 1: Personal Information -->
+        <section class="section-card fade-in" id="personal" style="animation-delay: 0.1s;">
+            <div class="section-header">
+                <div class="section-icon">👤</div>
+                <div>
+                    <h2 class="section-title">Personal Information</h2>
+                    <p class="section-subtitle">Tell us about yourself</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fullName" class="required">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    <span class="error-message">Please enter your full name</span>
+                </div>
+                <div class="form-group">
+                    <label for="email" class="required">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    <span class="error-message">Please enter a valid email address</span>
+                </div>
+                <div class="form-group">
+                    <label for="mobile" class="required">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="+94 77 123 4567" required>
+                    <span class="error-message">Please enter a valid phone number</span>
+                </div>
+                <div class="form-group">
+                    <label for="dob" class="required">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                    <span class="error-message">Please select your date of birth</span>
+                </div>
+                <div class="form-group">
+                    <label for="gender" class="required">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="" disabled selected>Select your gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                    <span class="error-message">Please select your gender</span>
+                </div>
+                <div class="form-group">
+                    <label for="nic" class="required">NIC / Passport Number</label>
+                    <input type="text" id="nic" name="nic" placeholder="Enter your NIC or Passport number" required>
+                    <span class="error-message">Please enter your NIC or Passport number</span>
+                </div>
+                <div class="form-group">
+                    <label for="country" class="required">Country</label>
+                    <select id="country" name="country" required>
+                        <option value="" disabled selected>Select your country</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="India">India</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span class="error-message">Please select your country</span>
+                </div>
+                <div class="form-group">
+                    <label for="city" class="required">City</label>
+                    <input type="text" id="city" name="city" placeholder="Enter your city" required>
+                    <span class="error-message">Please enter your city</span>
+                </div>
+                <div class="form-group full-width">
+                    <label for="address">Full Address</label>
+                    <textarea id="address" name="address" placeholder="Enter your full address (optional)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="occupation">Occupation</label>
+                    <input type="text" id="occupation" name="occupation" placeholder="e.g., Photographer, Student, Engineer">
+                </div>
+                <div class="form-group">
+                    <label for="organization">Organization / Institution</label>
+                    <input type="text" id="organization" name="organization" placeholder="e.g., University, Company name">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Photography Information -->
+        <section class="section-card fade-in" id="photography" style="animation-delay: 0.2s;">
+            <div class="section-header">
+                <div class="section-icon">📷</div>
+                <div>
+                    <h2 class="section-title">Photography Information</h2>
+                    <p class="section-subtitle">Share your photography background</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="experience" class="required">Photography Experience</label>
+                    <select id="experience" name="experience" required>
+                        <option value="" disabled selected>Select your experience level</option>
+                        <option value="Beginner">Beginner — Just started bird photography</option>
+                        <option value="Intermediate">Intermediate — Some experience, improving skills</option>
+                        <option value="Advanced">Advanced — Experienced with quality work</option>
+                        <option value="Professional">Professional — Full-time or award-winning photographer</option>
+                    </select>
+                    <span class="error-message">Please select your experience level</span>
+                </div>
+                <div class="form-group full-width">
+                    <label for="cameraBrand" class="required">Camera Brand</label>
+                    <select id="cameraBrand" name="cameraBrand" required>
+                        <option value="" disabled selected>Select Your Camera Brand</option>
+                        <option value="Canon">Canon</option>
+                        <option value="Nikon">Nikon</option>
+                        <option value="Sony">Sony</option>
+                        <option value="Fujifilm">Fujifilm</option>
+                        <option value="Panasonic">Panasonic / Lumix</option>
+                        <option value="OM SYSTEM">OM SYSTEM (Olympus)</option>
+                        <option value="Leica">Leica</option>
+                        <option value="Pentax">Pentax</option>
+                        <option value="Hasselblad">Hasselblad</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span class="error-message">Please select your camera brand</span>
+                </div>
+                <div class="form-group full-width conditional-field" id="otherBrandField">
+                    <label for="otherBrand" class="required">Please Specify Camera Brand</label>
+                    <input type="text" id="otherBrand" name="otherBrand" placeholder="Enter your camera brand name">
+                    <span class="error-message">Please enter your camera brand name</span>
+                </div>
+                <div class="form-group">
+                    <label for="cameraModel" class="required">Camera Model</label>
+                    <input type="text" id="cameraModel" name="cameraModel" placeholder="e.g., Canon EOS R5" required>
+                    <span class="error-message">Please enter your camera model</span>
+                </div>
+                <div class="form-group">
+                    <label for="lensUsed" class="required">Lens Used</label>
+                    <input type="text" id="lensUsed" name="lensUsed" placeholder="e.g., 100-400mm f/4.5-5.6L" required>
+                    <span class="error-message">Please enter your lens details</span>
+                </div>
+                <div class="form-group">
+                    <label for="yearsPhotography">Years in Photography</label>
+                    <select id="yearsPhotography" name="yearsPhotography">
+                        <option value="" disabled selected>Select years of experience</option>
+                        <option value="0">Less than 1 year</option>
+                        <option value="1">1 - 2 years</option>
+                        <option value="3">3 - 5 years</option>
+                        <option value="6">6 - 10 years</option>
+                        <option value="11">11 - 15 years</option>
+                        <option value="16">16 - 20 years</option>
+                        <option value="21">More than 20 years</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="portfolio">Portfolio / Website URL</label>
+                    <input type="url" id="portfolio" name="portfolio" placeholder="https://yourportfolio.com">
+                </div>
+                <div class="form-group full-width">
+                    <label for="previousComp" class="required">Have you participated in photography competitions before?</label>
+                    <select id="previousComp" name="previousComp" required>
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="Yes">Yes, I have</option>
+                        <option value="No">No, this is my first time</option>
+                    </select>
+                    <span class="error-message">Please select an option</span>
+                </div>
+                <div class="form-group full-width conditional-field" id="compDetailsField">
+                    <label for="compDetails">If Yes, Please Mention</label>
+                    <textarea id="compDetails" name="compDetails" placeholder="List the competitions you have participated in..."></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label for="bio">Short Bio / About You</label>
+                    <textarea id="bio" name="bio" placeholder="Tell us a bit about yourself and your passion for bird photography..."></textarea>
+                </div>
+            </div>
+        </section>
+<!-- Section 3: Competition Entry -->
+        <section class="section-card fade-in" id="entry" style="animation-delay: 0.3s;">
+            <div class="section-header">
+                <div class="section-icon">🏆</div>
+                <div>
+                    <h2 class="section-title">Competition Entry</h2>
+                    <p class="section-subtitle">Submit your best work</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="category" class="required">Competition Category</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Select a competition category</option>
+                        <option value="Bird Portrait">Bird Portrait</option>
+                        <option value="Birds in Flight">Birds in Flight</option>
+                        <option value="Bird Behaviour">Bird Behaviour</option>
+                        <option value="Birds in Nature">Birds in Nature</option>
+                        <option value="Open Category">Open Category</option>
+                    </select>
+                    <span class="error-message">Please select a category</span>
+                </div>
+                <div class="form-group full-width">
+                    <label for="photoTitle" class="required">Photograph Title</label>
+                    <input type="text" id="photoTitle" name="photoTitle" placeholder="Give your photograph a creative title" required>
+                    <span class="error-message">Please enter a title for your photograph</span>
+                </div>
+                <div class="form-group full-width">
+                    <label for="photoDescription">Photograph Description</label>
+                    <textarea id="photoDescription" name="photoDescription" placeholder="Describe the moment, location, and story behind your photograph..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="photoLocation" class="required">Photograph Location</label>
+                    <input type="text" id="photoLocation" name="photoLocation" placeholder="e.g., Sinharaja Forest, Sri Lanka" required>
+                    <span class="error-message">Please enter the location</span>
+                </div>
+                <div class="form-group">
+                    <label for="photoDate" class="required">Date Photographed</label>
+                    <input type="date" id="photoDate" name="photoDate" required>
+                    <span class="error-message">Please select the date</span>
+                </div>
+                <div class="form-group full-width">
+                    <label class="required">Upload Your Best Bird Photograph</label>
+                    <div class="file-upload">
+                        <div class="file-upload-area" id="photoUploadArea">
+                            <div class="file-upload-icon">📸</div>
+                            <div class="file-upload-text">Click or drag & drop your photo here</div>
+                            <div class="file-upload-hint">JPG, JPEG, PNG - Max 10 MB</div>
+                        </div>
+                        <input type="file" id="photoUpload" name="photoUpload" accept=".jpg,.jpeg,.png" required>
+                        <div class="file-preview" id="photoPreview">
+                            <span class="file-preview-icon">🖼️</span>
+                            <div class="file-preview-info">
+                                <div class="file-preview-name" id="photoName"></div>
+                                <div class="file-preview-size" id="photoSize"></div>
+                            </div>
+                            <button type="button" class="file-preview-remove" id="removePhoto">✕</button>
+                        </div>
+                    </div>
+                    <span class="error-message">Please upload your bird photograph</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Registration Payment -->
+        <section class="section-card fade-in" id="payment" style="animation-delay: 0.4s;">
+            <div class="section-header">
+                <div class="section-icon">💳</div>
+                <div>
+                    <h2 class="section-title">Registration Payment</h2>
+                    <p class="section-subtitle">Complete your registration fee</p>
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <div class="payment-amount">LKR 2,000</div>
+                <div class="bank-details">
+                    <div class="bank-detail">
+                        <span class="bank-detail-label">Bank Name</span>
+                        <span class="bank-detail-value">People's Bank</span>
+                    </div>
+                    <div class="bank-detail">
+                        <span class="bank-detail-label">Account Name</span>
+                        <span class="bank-detail-value">Bird Photography Competition</span>
+                    </div>
+                    <div class="bank-detail">
+                        <span class="bank-detail-label">Account Number</span>
+                        <span class="bank-detail-value">1234567890</span>
+                    </div>
+                    <div class="bank-detail">
+                        <span class="bank-detail-label">Branch</span>
+                        <span class="bank-detail-value">Colombo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="transactionRef" class="required">Transaction Reference Number</label>
+                <input type="text" id="transactionRef" name="transactionRef" placeholder="Enter bank transaction reference number" required>
+                <span class="error-message">Please enter the transaction reference</span>
+            </div>
+            <div class="form-group">
+                <label for="paymentDate" class="required">Payment Date</label>
+                <input type="date" id="paymentDate" name="paymentDate" required>
+                <span class="error-message">Please select payment date</span>
+            </div>
+            <div class="form-group">
+                <label for="paymentAmount" class="required">Paid Amount (LKR)</label>
+                <input type="number" id="paymentAmount" name="paymentAmount" value="1000" min="1000" required>
+                <span class="error-message">Please enter the paid amount</span>
+            </div>
+            <div class="form-group full-width">
+                <label class="required">Upload Payment Receipt</label>
+                <div class="file-upload">
+                    <div class="file-upload-area" id="receiptUploadArea">
+                        <div class="file-upload-icon">🧾</div>
+                        <div class="file-upload-text">Click or drag & drop your receipt here</div>
+                        <div class="file-upload-hint">JPG / PNG / PDF - Max 10 MB</div>
+                    </div>
+                    <input type="file" id="receiptUpload" name="receiptUpload" accept=".jpg,.jpeg,.png,.pdf" required>
+                    <div class="file-preview" id="receiptPreview">
+                        <span class="file-preview-icon">📄</span>
+                        <div class="file-preview-info">
+                            <div class="file-preview-name" id="receiptName"></div>
+                            <div class="file-preview-size" id="receiptSize"></div>
+                        </div>
+                        <button type="button" class="file-preview-remove" id="removeReceipt">✕</button>
+                    </div>
+                </div>
+                <span class="error-message">Please upload your payment receipt</span>
+            </div>
+        </section>
+
+        <!-- Section 5: Emergency Contact -->
+        <section class="section-card fade-in" id="emergency" style="animation-delay: 0.5s;">
+            <div class="section-header">
+                <div class="section-icon">🚨</div>
+                <div>
+                    <h2 class="section-title">Emergency Contact</h2>
+                    <p class="section-subtitle">In case of emergency</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="emergencyName" class="required">Emergency Contact Name</label>
+                    <input type="text" id="emergencyName" name="emergencyName" placeholder="Full name of emergency contact" required>
+                    <span class="error-message">Please enter emergency contact name</span>
+                </div>
+                <div class="form-group">
+                    <label for="emergencyRelation" class="required">Relationship</label>
+                    <input type="text" id="emergencyRelation" name="emergencyRelation" placeholder="e.g., Parent, Spouse, Friend" required>
+                    <span class="error-message">Please enter the relationship</span>
+                </div>
+                <div class="form-group">
+                    <label for="emergencyNumber" class="required">Emergency Contact Number</label>
+                    <input type="tel" id="emergencyNumber" name="emergencyNumber" placeholder="+94 77 123 4567" required>
+                    <span class="error-message">Please enter emergency contact number</span>
+                </div>
+                <div class="form-group">
+                    <label for="emergencyEmail">Emergency Contact Email</label>
+                    <input type="email" id="emergencyEmail" name="emergencyEmail" placeholder="emergency@email.com">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Competition Rules -->
+        <section class="section-card fade-in" id="rules" style="animation-delay: 0.6s;">
+            <div class="section-header">
+                <div class="section-icon">📋</div>
+                <div>
+                    <h2 class="section-title">Competition Rules</h2>
+                    <p class="section-subtitle">Please read carefully before agreeing</p>
+                </div>
+            </div>
+
+            <ul class="rules-list">
+                <li>All photographs must be your own original work.</li>
+                <li>Wildlife must not be harmed or disturbed.</li>
+                <li>Excessive editing is not permitted.</li>
+                <li>Judges decisions are final.</li>
+                <li>Organizers may use submitted photographs for promotional purposes with proper photographer credit.</li>
+                <li>Each participant may submit only ONE photograph per category.</li>
+                <li>Photographs must be taken within the last 2 years (2024-2026).</li>
+            </ul>
+
+            <div class="declaration-box">
+                <div class="checkbox-group">
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="declaration" name="declaration" required>
+                        <label for="declaration">I confirm that the information provided is correct. I have read and agree to the competition rules.</label>
+                    </div>
+            </div>
+            <div class="checkbox-group" style="margin-top: 16px;">
+                <div class="checkbox-option">
+                    <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                    <label for="newsletter">I would like to receive updates about future competitions and events.</label>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit -->
+        <div class="submit-section">
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Registration 🦜</button>
+        </div>
+    </form>
+
+    <!-- Footer with Bird Photo Background -->
+    <footer>
+        <p>&copy; 2026 Bird Photography Competition. All rights reserved.</p>
+        <p style="margin-top: 4px;">Organized with passion for nature and photography.</p>
+        <div class="social-links">
+            <a href="#" class="social-link" title="Facebook">📘</a>
+            <a href="#" class="social-link" title="Instagram">📷</a>
+            <a href="#" class="social-link" title="Twitter">🐦</a>
+            <a href="#" class="social-link" title="YouTube">▶️</a>
+        </div>
+    </footer>
+
+    <!-- Sticky Submit Bar -->
+    <div class="sticky-submit" id="stickySubmit">
+        <span class="sticky-submit-text">Ready to submit your registration?</span>
+        <button type="button" class="sticky-submit-btn" id="stickySubmitBtn">Submit Now 🦜</button>
+    </div>
+
+
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h2 class="modal-title">Registration Successful!</h2>
+            <p class="modal-text">Thank you for registering for the Bird Photography Competition 2025.</p>
+            <p class="modal-text">We have received your registration successfully. Our organizing team will contact you with further details.</p>
+            <p class="modal-text" style="font-weight: 600; color: var(--primary); margin-top: 12px;">Good luck! 🦜</p>
+            <button class="modal-close" id="modalClose">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // ===================== COUNTDOWN TIMER =====================
+        function updateCountdown() {
+            const deadline = new Date('2026-12-31T23:59:59').getTime();
+            const now = new Date().getTime();
+            const diff = deadline - now;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ===================== PROGRESS BAR =====================
+        function updateProgress() {
+            const sections = ['personal', 'photography', 'entry', 'payment', 'emergency', 'rules'];
+            const scrollY = window.scrollY + 200;
+            let activeIndex = 0;
+            sections.forEach((id, index) => {
+                const section = document.getElementById(id);
+                if (section && section.offsetTop <= scrollY) {
+                    activeIndex = index;
+                }
+            });
+            const progress = ((activeIndex + 1) / sections.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index < activeIndex) {
+                    step.classList.add('completed');
+                    step.querySelector('.step-number').textContent = '✓';
+                } else if (index === activeIndex) {
+                    step.classList.add('active');
+                    step.querySelector('.step-number').textContent = index + 1;
+                } else {
+                    step.querySelector('.step-number').textContent = index + 1;
+                }
+            });
+        }
+        window.addEventListener('scroll', updateProgress);
+        updateProgress();
+
+        // Smooth scroll to section on progress step click
+        document.querySelectorAll('.progress-step').forEach(step => {
+            step.addEventListener('click', () => {
+                const sectionId = step.dataset.section;
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===================== STICKY SUBMIT BAR =====================
+        const stickySubmit = document.getElementById('stickySubmit');
+        const rulesSection = document.getElementById('rules');
+        window.addEventListener('scroll', () => {
+            const rulesRect = rulesSection.getBoundingClientRect();
+            if (rulesRect.top < window.innerHeight && rulesRect.bottom > 0) {
+                stickySubmit.classList.add('show');
+            } else {
+                stickySubmit.classList.remove('show');
+            }
+        });
+        document.getElementById('stickySubmitBtn').addEventListener('click', () => {
+            document.getElementById('registrationForm').dispatchEvent(new Event('submit'));
+        });
+
+
+
+        const form = document.getElementById('registrationForm');
+
+        // ===================== FORM VALIDATION =====================
+        function validateField(field) {
+            const formGroup = field.closest('.form-group');
+            if (!formGroup) return true;
+            let isValid = true;
+            if (field.hasAttribute('required') && !field.value.trim()) {
+                isValid = false;
+            }
+            if (field.type === 'email' && field.value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(field.value)) isValid = false;
+            }
+            if (field.type === 'tel' && field.value) {
+                const phoneRegex = /^[+]?[0-9\s\-()]{7,20}$/;
+                if (!phoneRegex.test(field.value)) isValid = false;
+            }
+            if (isValid) {
+                formGroup.classList.remove('error');
+            } else {
+                formGroup.classList.add('error');
+            }
+            return isValid;
+        }
+
+        form.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                const formGroup = field.closest('.form-group');
+                if (formGroup && formGroup.classList.contains('error')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        // ===================== CONDITIONAL FIELD =====================
+        document.getElementById('previousComp').addEventListener('change', function() {
+                const field = document.getElementById('compDetailsField');
+                if (this.value === 'Yes') {
+                    field.classList.add('show');
+                    document.getElementById('compDetails').setAttribute('required', 'required');
+                } else {
+                    field.classList.remove('show');
+                    document.getElementById('compDetails').removeAttribute('required');
+                    document.getElementById('compDetails').value = '';
+                }
+            });
+
+            // Camera Brand "Other" conditional field
+            document.getElementById('cameraBrand').addEventListener('change', function() {
+                const otherField = document.getElementById('otherBrandField');
+                const otherInput = document.getElementById('otherBrand');
+                if (this.value === 'Other') {
+                    otherField.classList.add('show');
+                    otherInput.setAttribute('required', 'required');
+                } else {
+                    otherField.classList.remove('show');
+                    otherInput.removeAttribute('required');
+                    otherInput.value = '';
+                }
+            });
+
+        // ===================== FILE UPLOAD =====================
+        function setupFileUpload(inputId, areaId, previewId, nameId, sizeId, removeId) {
+            const input = document.getElementById(inputId);
+            const area = document.getElementById(areaId);
+            const preview = document.getElementById(previewId);
+            const nameEl = document.getElementById(nameId);
+            const sizeEl = document.getElementById(sizeId);
+            const removeBtn = document.getElementById(removeId);
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                area.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); });
+            });
+            ['dragenter', 'dragover'].forEach(eventName => {
+                area.addEventListener(eventName, () => area.classList.add('dragover'));
+            });
+            ['dragleave', 'drop'].forEach(eventName => {
+                area.addEventListener(eventName, () => area.classList.remove('dragover'));
+            });
+            area.addEventListener('drop', (e) => {
+                const files = e.dataTransfer.files;
+                if (files.length) { input.files = files; handleFile(files[0]); }
+            });
+            input.addEventListener('change', () => {
+                if (input.files.length) { handleFile(input.files[0]); }
+            });
+
+            function handleFile(file) {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('File size exceeds 10 MB limit.');
+                    input.value = '';
+                    return;
+                }
+                nameEl.textContent = file.name;
+                sizeEl.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+                preview.classList.add('show');
+                area.style.display = 'none';
+                // Remove error state
+                const formGroup = input.closest('.form-group');
+                if (formGroup) formGroup.classList.remove('error');
+            }
+
+            removeBtn.addEventListener('click', () => {
+                input.value = '';
+                preview.classList.remove('show');
+                area.style.display = 'block';
+            });
+        }
+
+        setupFileUpload('photoUpload', 'photoUploadArea', 'photoPreview', 'photoName', 'photoSize', 'removePhoto');
+        setupFileUpload('receiptUpload', 'receiptUploadArea', 'receiptPreview', 'receiptName', 'receiptSize', 'removeReceipt');
+
+        // ===================== FORM SUBMISSION =====================
+        document.getElementById('registrationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate all required fields
+            let isFormValid = true;
+            form.querySelectorAll('[required]').forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            // Validate file uploads
+            const photoInput = document.getElementById('photoUpload');
+            const receiptInput = document.getElementById('receiptUpload');
+
+            if (!photoInput.files.length) {
+                const photoGroup = photoInput.closest('.form-group');
+                if (photoGroup) photoGroup.classList.add('error');
+                isFormValid = false;
+            }
+
+            if (!receiptInput.files.length) {
+                const receiptGroup = receiptInput.closest('.form-group');
+                if (receiptGroup) receiptGroup.classList.add('error');
+                isFormValid = false;
+            }
+
+            if (!isFormValid) {
+                const firstError = document.querySelector('.form-group.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            // Disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting... 🦜';
+
+            // Simulate submission
+            setTimeout(() => {
+                const modal = document.getElementById('successModal');
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Registration 🦜';
+            }, 1500);
+        });
+
+        // ===================== CLOSE MODAL =====================
+        document.getElementById('modalClose').addEventListener('click', () => {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+            document.getElementById('registrationForm').reset();
+            document.querySelectorAll('.file-preview').forEach(p => p.classList.remove('show'));
+            document.querySelectorAll('.file-upload-area').forEach(a => a.style.display = 'block');
+            document.getElementById('compDetailsField').classList.remove('show');
+            document.querySelectorAll('.form-group').forEach(g => g.classList.remove('error'));
+            localStorage.removeItem('birdPhotoFormData');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateProgress();
+        });
+
+        document.getElementById('successModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                document.getElementById('modalClose').click();
+            }
+        });
+
+        // ===================== KEYBOARD SHORTCUTS =====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('successModal');
+                if (modal.classList.contains('show')) {
+                    document.getElementById('modalClose').click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
